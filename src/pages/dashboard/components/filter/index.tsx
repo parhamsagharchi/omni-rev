@@ -1,4 +1,5 @@
-import { Segmented, DatePicker, Select, Space, Divider } from "antd";
+import clsx from "clsx";
+import { Segmented, DatePicker, Select, Divider } from "antd";
 import type { SegmentedValue } from "antd/es/segmented";
 import dayjs, { Dayjs } from "dayjs";
 import { computeRange } from "../../dashboard.utils";
@@ -35,46 +36,55 @@ export default function Filter({ onChange }: TDashboardFilter) {
   const onMarketChange = (val: string) => emit({ market: val });
 
   return (
-    <Space
-      wrap
-      size="middle"
-      align="center"
-      style={{ width: "100%", justifyContent: "space-between" }}
+    <div
+      className={clsx(
+        "w-full flex flex-col gap-3",
+        "md:flex-row md:items-center md:justify-between"
+      )}
     >
-      <Segmented
-        size="large"
-        options={PRESET_OPTIONS}
-        value={preset}
-        onChange={onPresetChange}
-      />
+      <div className={clsx("w-full", "md:w-auto")}>
+        <Segmented
+          size="large"
+          options={PRESET_OPTIONS}
+          value={preset}
+          onChange={onPresetChange}
+          className="w-full md:w-auto"
+        />
+      </div>
 
-      <Divider type="vertical" />
+      <Divider className={clsx("my-0 md:hidden")} />
+      <Divider type="vertical" className={clsx("hidden md:block !h-8 !m-0")} />
 
-      <RangePicker
-        value={range}
-        onChange={onRangeChange}
-        allowClear={false}
-        inputReadOnly
-        size="large"
-        style={{ minWidth: 300 }}
-        disabled={preset !== "custom"}
-        disabledDate={(d) => d && d.isAfter(dayjs().endOf("day"))}
-      />
+      <div className={clsx("w-full", "md:w-[320px]")}>
+        <RangePicker
+          value={range}
+          onChange={onRangeChange}
+          allowClear={false}
+          inputReadOnly
+          size="large"
+          className="w-full"
+          disabled={preset !== "custom"}
+          disabledDate={(d) => d && d.isAfter(dayjs().endOf("day"))}
+        />
+      </div>
 
-      <Divider type="vertical" />
+      <Divider className={clsx("my-0 md:hidden")} />
+      <Divider type="vertical" className={clsx("hidden md:block !h-8 !m-0")} />
 
-      <Select
-        size="large"
-        value={market}
-        onChange={onMarketChange}
-        options={marketOptions}
-        loading={marketsLoading}
-        disabled={marketsLoading || marketsError === true}
-        style={{ minWidth: 200 }}
-        placeholder="All markets"
-        showSearch
-        optionFilterProp="label"
-      />
-    </Space>
+      <div className={clsx("w-full", "md:w-[220px]")}>
+        <Select
+          size="large"
+          value={market}
+          onChange={onMarketChange}
+          options={marketOptions}
+          loading={marketsLoading}
+          disabled={marketsLoading || marketsError === true}
+          className="w-full"
+          placeholder="All markets"
+          showSearch
+          optionFilterProp="label"
+        />
+      </div>
+    </div>
   );
 }

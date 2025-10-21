@@ -1,9 +1,8 @@
 import { useTranslation } from "react-i18next";
-
 import { Paths } from "@/router/paths";
 import { Button } from "antd";
 
-const InternalError = () => {
+export default function InternalError() {
   const { t } = useTranslation();
 
   return (
@@ -23,6 +22,4 @@ const InternalError = () => {
       </Button>
     </div>
   );
-};
-
-export default InternalError;
+}

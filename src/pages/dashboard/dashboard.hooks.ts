@@ -4,31 +4,35 @@ import dayjs, { Dayjs } from "dayjs";
 import type { IRespContacts } from "@/stores/services/contacts/contacts.types";
 import { useGetContactsQuery } from "@/stores/services/contacts";
 import { useGetMarketsQuery } from "@/stores/services/markets";
-import { EContactSortBy, EContactSortOrder } from "@/stores/services/contacts/contacts.enum";
-import type { IDashboardFiltersValue, TPieDatum, TPresetKey, TRow } from "./dashboard.types";
+import {
+    EContactSortBy,
+    EContactSortOrder,
+} from "@/stores/services/contacts/contacts.enum";
+import type {
+    IDashboardFiltersValue,
+    TPieDatum,
+    TPresetKey,
+    TRow,
+} from "./dashboard.types";
 import { computeRange, sanitizeParams } from "./dashboard.utils";
-
+import { useGetCategoriesStatsQuery } from "@/stores/services/categories";
 
 /* --------------------- Summary transform --------------------- */
 export function useDashboardSummary(data?: IRespContacts) {
     const rows = data?.data ?? [];
-    const totalCount = rows.length || 1;
+
+    const { data: categoriesStatsData, isLoading: statsLoading } =
+        useGetCategoriesStatsQuery();
 
     const pieData: TPieDatum[] = useMemo(() => {
-        if (!rows.length) return [];
-        const counts = rows.reduce<Record<string, number>>((acc, r) => {
-            const key = r.category || "other";
-            acc[key] = (acc[key] || 0) + 1;
-            return acc;
-        }, {});
-        return Object.entries(counts).map(([name, value]) => ({
-            name,
-            value,
-            percent: `${Math.round((value / totalCount) * 100)}%`,
-        }));
-    }, [rows, totalCount]);
+        if (!categoriesStatsData) return [];
+        return Object.entries(categoriesStatsData).map(([name, pct]) => {
+            const n = parseFloat(String(pct).replace("%", "")) || 0;
+            return { name, value: n, percent: `${n}%` };
+        });
+    }, [categoriesStatsData]);
 
-    const topCustomers: TRow[] = useMemo(
+    const topCustomers = useMemo(
         () =>
             rows
                 .slice()
@@ -42,11 +46,16 @@ export function useDashboardSummary(data?: IRespContacts) {
         [rows]
     );
 
-    return { pieData, topCustomers, isEmpty: rows.length === 0 };
+    return {
+        pieData,
+        topCustomers,
+        isPieEmpty: pieData.length === 0,
+        isTableEmpty: topCustomers.length === 0,
+        statsLoading,
+    };
 }
 
 /* ------------------- Page data (contacts) -------------------- */
-/* NOTE: do NOT fetch markets here to avoid duplicate calls. */
 export function useDashboard() {
     const [filters, setFilters] = useState<IDashboardFiltersValue>({
         preset: "7d",
@@ -59,7 +68,7 @@ export function useDashboard() {
             sanitizeParams({
                 created_at_after: filters.range[0].toISOString(),
                 created_at_before: filters.range[1].toISOString(),
-                market: filters.market, // "all" will be dropped by sanitizeParams
+                market: filters.market,
                 sort_by: EContactSortBy.TotalOrderAmount,
                 sort_order: EContactSortOrder.Desc,
                 page: 1,
@@ -90,11 +99,12 @@ export function useDashboard() {
 export function useFilterState(onChange?: (v: IDashboardFiltersValue) => void) {
     const [searchParams, setSearchParams] = useSearchParams();
 
-    // Fetch markets ONLY here
-    const { data: marketsResp, isLoading: marketsLoading, isError: marketsError } =
-        useGetMarketsQuery();
+    const {
+        data: marketsResp,
+        isLoading: marketsLoading,
+        isError: marketsError,
+    } = useGetMarketsQuery();
 
-    // URL → state
     const preset = (searchParams.get("preset") as TPresetKey) || "7d";
     const fromUrl = searchParams.get("from");
     const toUrl = searchParams.get("to");
@@ -115,26 +125,38 @@ export function useFilterState(onChange?: (v: IDashboardFiltersValue) => void) {
             : "all";
 
     const marketOptions = useMemo(
-        () => [{ label: "All markets", value: "all" }].concat(
-            marketsList.map((m) => ({ label: m, value: m }))
-        ),
+        () =>
+            [{ label: "All markets", value: "all" }].concat(
+                marketsList.map((m) => ({ label: m, value: m }))
+            ),
         [marketsList]
     );
 
-    const pushUrl = useCallback((next: IDashboardFiltersValue) => {
-        setSearchParams({
-            preset: next.preset,
-            from: next.range[0].format("YYYY-MM-DD"),
-            to: next.range[1].format("YYYY-MM-DD"),
-            market: next.market,
-        });
-    }, [setSearchParams]);
+    const pushUrl = useCallback(
+        (next: IDashboardFiltersValue) => {
+            setSearchParams({
+                preset: next.preset,
+                from: next.range[0].format("YYYY-MM-DD"),
+                to: next.range[1].format("YYYY-MM-DD"),
+                market: next.market,
+            });
+        },
+        [setSearchParams]
+    );
 
-    const emit = useCallback((partial: Partial<IDashboardFiltersValue>) => {
-        const merged: IDashboardFiltersValue = { preset, range, market, ...partial };
-        pushUrl(merged);
-        onChange?.(merged);
-    }, [preset, range, market, pushUrl, onChange]);
+    const emit = useCallback(
+        (partial: Partial<IDashboardFiltersValue>) => {
+            const merged: IDashboardFiltersValue = {
+                preset,
+                range,
+                market,
+                ...partial,
+            };
+            pushUrl(merged);
+            onChange?.(merged);
+        },
+        [preset, range, market, pushUrl, onChange]
+    );
 
     // seed URL on first mount
     useEffect(() => {
@@ -149,10 +171,12 @@ export function useFilterState(onChange?: (v: IDashboardFiltersValue) => void) {
         preset,
         range,
         market,
+
         // markets
         marketOptions,
         marketsLoading,
         marketsError,
+
         // actions
         emit,
         pushUrl,

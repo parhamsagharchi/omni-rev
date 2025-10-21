@@ -12,7 +12,7 @@ export type TRow = { key: string; name: string; sales: number };
 
 export type TDashboardTable = { data: TRow[] };
 export type IDashboardPie = { data: TPieDatum[]; height?: number };
-export type IDashboardSummary = { data?: IRespContacts; loading?: boolean };
+export type IDashboardSummary = { data?: IRespContacts; isLoading?: boolean; };
 export type TDashboardFilter = {
     onChange?: (v: IDashboardFiltersValue) => void;
 };
