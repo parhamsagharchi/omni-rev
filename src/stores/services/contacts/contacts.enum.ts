@@ -1,4 +1,3 @@
-// contacts.enum.ts
 export enum EContactStatus {
   Potential = "potential",
   Customer = "customer",

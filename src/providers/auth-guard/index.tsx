@@ -1,20 +1,21 @@
-import { Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import type { PropsWithChildren } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-
 import { Paths } from "@/router/paths";
 import { publicRoutes } from "@/router/router.constant";
 import useAuth from "@/hooks/use-auth";
 import useStorageAction from "@/hooks/use-storage-action";
 import { LocalStorage, Storage } from "@/enums/storage.enum";
-import { useAppStore } from "@/store";
-import { selectIsAuthenticated } from "@/store/reducers/persisted";
-import { Spinner } from "@/components/spinner";
+import { useAppSelector } from "@/stores/hooks";
 
 export function AuthGuardProvider({ children }: PropsWithChildren) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const isAuthenticated = useAppStore(selectIsAuthenticated);
+
+  const isAuthenticated = useAppSelector(
+    (state) => state.persisted.isAuthenticated
+  );
+
   const { getItem: getItemLocalStorage } = useStorageAction(Storage.Local);
   const hasToken = !!getItemLocalStorage(LocalStorage.AccessToken);
   const { logoutUser } = useAuth();
