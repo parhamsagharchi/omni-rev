@@ -1,0 +1,27 @@
+const GeneralFr = {
+  errorsApi: 'Désolé, une erreur est survenue.',
+  404: '404',
+  notFound: 'Page non trouvée',
+  500: '500',
+  internalError: 'Une erreur interne est survenue.',
+  backToRoot: 'Retour à l’accueil',
+  401: '401',
+  unauthorized: 'Veuillez vous connecter pour accéder à cette page.',
+  backToLogin: 'Retour à la connexion',
+  serverError: 'Erreur de connexion au serveur, veuillez réessayer.',
+  emptyInfo: 'Aucune information à afficher.',
+  loading: 'Chargement...',
+  highValueCustomers: 'Clients à forte valeur',
+  dashboard: 'Tableau de bord',
+  companies: 'Entreprises',
+  name: 'Nom',
+  sales: 'Ventes',
+  allMarkets: 'Tous les marchés',
+  contacts: 'Contacts',
+  login: 'Connexion',
+  username: "Nom d'utilisateur",
+  password: 'Mot de passe',
+  logout: 'Déconnexion',
+};
+
+export default GeneralFr;

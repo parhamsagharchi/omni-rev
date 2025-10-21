@@ -1,0 +1,16 @@
+/*
+ |--------------------------------------------------------------------------
+ | TailwindCSS Configuration
+ |--------------------------------------------------------------------------
+ |
+ | This file imports TailwindCSS directives and defines custom styles.
+ | Ensure that the required layers are properly structured for consistency.
+ |
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+}
