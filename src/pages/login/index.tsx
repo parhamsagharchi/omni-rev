@@ -8,7 +8,7 @@ import useLoginSubmit from "./login.hooks";
 
 import "./login.scss";
 
-function Login() {
+export default function Login() {
   const id = useId();
   const { t } = useTranslation();
   const { onFinish, isLoading } = useLoginSubmit();
@@ -95,5 +95,3 @@ function Login() {
     </div>
   );
 }
-
-export default Login;

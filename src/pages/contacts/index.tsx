@@ -1,4 +1,3 @@
-function Contacts() {
+export default function Contacts() {
   return <p>contacts</p>;
 }
-export default Contacts;

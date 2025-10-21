@@ -21,7 +21,7 @@ function useAuth(): IAuth {
 
     setItem(LocalStorage.AccessToken, access);
     dispatch(setIsAuthenticatedAction(true));
-    navigate(Paths.home.endpoint, { replace: true });
+    navigate(Paths.dashboard.endpoint, { replace: true });
   };
 
   const logoutUser = async () => {

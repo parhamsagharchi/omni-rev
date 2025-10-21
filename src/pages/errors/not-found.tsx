@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
 import { Paths } from "@/router/paths";
 import { Button } from "antd";
 
-const NotFound = () => {
+export default function NotFound() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -23,6 +22,4 @@ const NotFound = () => {
       </Button>
     </div>
   );
-};
-
-export default NotFound;
+}

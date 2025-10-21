@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
 import { Paths } from "@/router/paths";
 import { Button } from "antd";
 
-const Unauthorized = () => {
+export default function Unauthorized() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -23,6 +22,4 @@ const Unauthorized = () => {
       </Button>
     </div>
   );
-};
-
-export default Unauthorized;
+}
