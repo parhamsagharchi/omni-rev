@@ -19,12 +19,14 @@ import { persistSlice } from "@/stores/slices/persist";
 /** @services */
 import { authApi } from "@/stores/services/auth";
 import { contactsApi } from "@/stores/services/contacts";
+import { marketsApi } from "@/stores/services/markets";
 
 
 const middleware = [
   rtkQueryErrorToaster,
   authApi.middleware,
   contactsApi.middleware,
+  marketsApi.middleware,
 ];
 
 const reducers = {

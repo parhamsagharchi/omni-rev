@@ -17,7 +17,6 @@ export const contactsApi = createApi({
     getContacts: builder.query<IRespContacts, IPayloadRespContacts>({
       query: (params) => ({
         url: "contacts",
-        method: "GET",
         params,
       }),
 
@@ -27,7 +26,6 @@ export const contactsApi = createApi({
     getContactById: builder.query<IRespContact, IPayloadRespContact>({
       query: (id) => ({
         url: `contacts/${id}`,
-        method: "GET",
       }),
 
       providesTags: (_res, _err, id) => [{ type: "Contacts", id }],

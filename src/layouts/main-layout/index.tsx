@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
-import { Menu, Tooltip } from "antd";
+import { Layout, Menu, Tooltip } from "antd";
 import {
   LogoutOutlined,
   MenuFoldOutlined,
@@ -10,12 +10,18 @@ import clsx from "clsx";
 import Logo from "@/assets/images/logo.png";
 import mainLayoutItems from "./main-layout.items";
 import { COLLAPSED_W, EXPANDED_W } from "./main-layout.constant";
+import { AuthGuardProvider } from "@/providers/auth-guard";
 
 import "./main-layout.scss";
 
+const { Sider, Content } = Layout;
+
 export default function MainLayout() {
   const navigate = useNavigate();
-  const [collapsed, setCollapsed] = useState<boolean>(false);
+  const [broken, setBroken] = useState<boolean>(false);
+  const [userCollapsed, setUserCollapsed] = useState<boolean>(false);
+
+  const collapsed = broken || userCollapsed;
 
   const items = useMemo(
     () =>
@@ -27,96 +33,113 @@ export default function MainLayout() {
     [collapsed]
   );
 
+  const handleToggle = () => setUserCollapsed((v) => !v);
+
   return (
-    <div className="app">
-      <aside
-        className={clsx(
-          "sidebar",
-          collapsed ? "sidebar--collapsed" : "sidebar--expanded"
-        )}
-      >
-        <div
+    <AuthGuardProvider>
+      <Layout className="app">
+        <Sider
+          breakpoint="lg"
+          collapsedWidth={COLLAPSED_W}
+          width={EXPANDED_W}
+          collapsed={collapsed}
+          trigger={null}
+          onBreakpoint={(isBroken) => {
+            setBroken(isBroken);
+          }}
           className={clsx(
-            "sidebar__brand",
-            collapsed && "sidebar__brand--center"
+            "sidebar",
+            collapsed ? "sidebar--collapsed" : "sidebar--expanded"
           )}
         >
-          <img
-            src={Logo}
-            alt="Omnirev Logo"
+          {/* Brand */}
+          <div
             className={clsx(
-              "sidebar__brand-img",
-              collapsed
-                ? "sidebar__brand-img--collapsed"
-                : "sidebar__brand-img--expanded"
+              "sidebar__brand",
+              collapsed && "sidebar__brand--center"
             )}
-          />
-        </div>
-
-        <div className="sidebar__scroll">
-          <Menu
-            mode="inline"
-            items={items as any}
-            onClick={({ key }) => navigate(String(key))}
-            inlineCollapsed={collapsed}
-            inlineIndent={12}
-            style={{ width: collapsed ? COLLAPSED_W : EXPANDED_W }}
-            className="sidebar__menu"
-          />
-        </div>
-
-        <div className="sidebar__actions">
-          {/* Logout button */}
-          <Tooltip title={collapsed ? "Logout" : ""} placement="right">
-            <button
-              type="button"
+          >
+            <img
+              src={Logo}
+              alt="Omnirev Logo"
               className={clsx(
-                "sidebar__btn",
-                collapsed && "sidebar__btn--center"
+                "sidebar__brand-img",
+                collapsed
+                  ? "sidebar__brand-img--collapsed"
+                  : "sidebar__brand-img--expanded"
               )}
-              title="Logout"
-              onClick={() => {
-                /* TODO */
-              }}
-            >
-              <LogoutOutlined />
-              {!collapsed && <span>Logout</span>}
-            </button>
-          </Tooltip>
+            />
+          </div>
 
-          {/* Collapse/Expand button */}
-          <Tooltip title={collapsed ? "Collapse" : ""} placement="right">
-            <button
-              type="button"
-              className={clsx(
-                "sidebar__btn sidebar__btn--top-border",
-                collapsed && "sidebar__btn--center"
-              )}
-              onClick={() => setCollapsed((v) => !v)}
+          {/* Menu (scrolls) */}
+          <div className="sidebar__scroll">
+            <Menu
+              mode="inline"
+              items={items as any}
+              inlineCollapsed={collapsed}
+              inlineIndent={12}
+              onClick={({ key }) => navigate(String(key))}
+              className="sidebar__menu"
+            />
+          </div>
+
+          {/* Actions */}
+          <div className="sidebar__actions">
+            <Tooltip title="Logout" placement="right">
+              <button
+                type="button"
+                className={clsx(
+                  "sidebar__btn",
+                  collapsed && "sidebar__btn--center"
+                )}
+                onClick={() => {
+                  /* TODO logout */
+                }}
+              >
+                <LogoutOutlined />
+                {!collapsed && <span>Logout</span>}
+              </button>
+            </Tooltip>
+
+            <Tooltip
               title={collapsed ? "Expand" : "Collapse"}
+              placement="right"
             >
-              {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              {!collapsed && <span>{collapsed ? "Expand" : "Collapse"}</span>}
-            </button>
-          </Tooltip>
-        </div>
-      </aside>
+              <button
+                type="button"
+                className={clsx(
+                  "sidebar__btn sidebar__btn--top-border",
+                  collapsed && "sidebar__btn--center"
+                )}
+                onClick={handleToggle}
+              >
+                {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                {!collapsed && <span>{collapsed ? "Expand" : "Collapse"}</span>}
+              </button>
+            </Tooltip>
+          </div>
+        </Sider>
 
-      <main
-        className={clsx(
-          "app__main",
-          collapsed ? "app__main--collapsed" : "app__main--expanded"
-        )}
-      >
-        <div
-          className={clsx(
-            "app__container",
-            collapsed ? "app__container--collapsed" : "app__container--expanded"
-          )}
-        >
-          <Outlet />
-        </div>
-      </main>
-    </div>
+        <Layout>
+          <Content
+            className={clsx(
+              "app__main",
+              collapsed ? "app__main--collapsed" : "app__main--expanded"
+            )}
+          >
+            <div
+              className={clsx(
+                "app__container",
+                collapsed
+                  ? "app__container--collapsed"
+                  : "app__container--expanded"
+              )}
+            >
+              <Outlet />
+            </div>
+          </Content>
+        </Layout>
+      </Layout>
+    </AuthGuardProvider>
   );
 }
