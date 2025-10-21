@@ -3,4 +3,6 @@ export const initialHeaders = {
   "Content-Type": "application/json",
 };
 
-export const baseUrl = "/api";
+export const baseUrl = import.meta.env.DEV
+  ? "/api"
+  : `${import.meta.env.VITE_API_URL?.replace(/\/+$/, "")}/`;

@@ -99,10 +99,13 @@ export function useContactsController() {
     });
   };
 
-  const changePage = (p: number, ps: number) => {
-    dispatch({ type: "SET_PAGE", payload: p });
-    dispatch({ type: "SET_PER_PAGE", payload: ps });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const changePage = (page: number, pageSize: number) => {
+    if (pageSize !== state.perPage) {
+      dispatch({ type: "SET_PER_PAGE", payload: pageSize });
+    } else if (page !== state.page) {
+      dispatch({ type: "SET_PAGE", payload: page });
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
   };
 
   return {

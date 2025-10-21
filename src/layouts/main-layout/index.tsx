@@ -11,6 +11,7 @@ import Logo from "@/assets/images/logo.png";
 import mainLayoutItems from "./main-layout.items";
 import { COLLAPSED_W, EXPANDED_W } from "./main-layout.constant";
 import { AuthGuardProvider } from "@/providers/auth-guard";
+import useAuth from "@/hooks/use-auth";
 
 import "./main-layout.scss";
 
@@ -18,6 +19,7 @@ const { Sider, Content } = Layout;
 
 export default function MainLayout() {
   const navigate = useNavigate();
+  const { logoutUser } = useAuth();
   const [broken, setBroken] = useState<boolean>(false);
   const [userCollapsed, setUserCollapsed] = useState<boolean>(false);
 
@@ -93,7 +95,7 @@ export default function MainLayout() {
                   collapsed && "sidebar__btn--center"
                 )}
                 onClick={() => {
-                  /* TODO logout */
+                  logoutUser();
                 }}
               >
                 <LogoutOutlined />

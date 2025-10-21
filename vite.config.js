@@ -50,6 +50,7 @@ export default ({ mode }) => {
     preview: {
       host: true,
       port: 3000,
+      open: true,
     },
   };
 
