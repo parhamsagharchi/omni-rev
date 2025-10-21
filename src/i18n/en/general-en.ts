@@ -31,6 +31,26 @@ const GeneralEn = {
   loginSuccess: "Successfully logged in!",
   requiredUsername: "Please enter your username",
   requiredPassword: "Please enter your password",
+  cards: {
+    companies: "Companies",
+    highValue: "High-Value Customers",
+  },
+  table: {
+    name: "NAME",
+    sales: "SALES",
+  },
+  categories: {
+    education: "education",
+    legal: "legal",
+    unknown: "unknown",
+    "Information & technologies": "Information & technologies",
+    "Art & Cultures": "Art & Cultures",
+    "Legal and law": "Legal and law",
+    "Financial services": "Financial services",
+    "Agriculture and farming": "Agriculture and farming",
+    other: "Other",
+  },
+  empty: "No data",
 };
 
 export default GeneralEn;

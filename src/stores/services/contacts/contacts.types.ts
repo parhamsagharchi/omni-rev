@@ -1,4 +1,3 @@
-// contacts.types.ts
 import {
   EContactCategory,
   EContactSource,
