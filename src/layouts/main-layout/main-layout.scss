@@ -1,0 +1,110 @@
+.sidebar {
+    @apply fixed top-0 left-0 z-10 h-screen border-r border-border bg-[#F4FBF7] transition-[width] duration-300 ease-in-out;
+
+    &--expanded {
+        @apply w-56;
+    }
+
+    &--collapsed {
+        @apply w-16;
+    }
+
+
+    &__brand {
+        @apply h-14 flex items-center ml-4 transition-all duration-300;
+
+        &--center {
+            @apply justify-center ml-0;
+        }
+    }
+
+    &__brand-img {
+        @apply object-contain transition-all duration-300 ease-in-out;
+
+        &--expanded {
+            @apply h-8 w-auto;
+        }
+
+        &--collapsed {
+            @apply h-10 w-10;
+        }
+    }
+
+    &__scroll {
+        @apply h-[calc(100vh-56px-56px)] overflow-y-auto;
+    }
+
+    &__menu {
+        @apply bg-transparent !border-r-0;
+
+        .ant-menu-item {
+            @apply mx-2 my-1 h-10 leading-10 rounded-xl;
+
+            &:hover {
+                @apply bg-white/70;
+            }
+
+            &.ant-menu-item-selected {
+                @apply bg-[#E8F7EE] text-[#16A34A];
+            }
+        }
+
+        .sidebar--collapsed & {
+            .ant-menu-item {
+                @apply flex items-center justify-center px-0;
+            }
+
+            .ant-menu-title-content {
+                @apply hidden;
+            }
+
+            .ant-menu-item-icon {
+                @apply m-0 text-[20px];
+            }
+        }
+    }
+
+    &__actions {
+        @apply absolute bottom-0 left-0 right-0;
+    }
+
+    &__btn {
+        @apply w-full flex items-center gap-3 px-4 py-3 text-sm text-foreground/80 hover:bg-white/60 transition-colors;
+
+        &--center {
+            @apply justify-center px-0;
+        }
+
+        &--top-border {
+            @apply border-t border-border;
+        }
+    }
+}
+
+.app {
+    @apply flex min-h-screen bg-muted font-open-sans;
+
+    &__main {
+        @apply h-screen overflow-y-auto bg-background transition-[margin-left] duration-300 ease-in-out flex-1;
+
+        &--expanded {
+            @apply ml-56;
+        }
+
+        &--collapsed {
+            @apply ml-16;
+        }
+    }
+
+    &__container {
+        @apply mx-auto p-6 transition-all;
+
+        &--expanded {
+            @apply max-w-[1200px];
+        }
+
+        &--collapsed {
+            @apply max-w-[1600px];
+        }
+    }
+}
