@@ -69,6 +69,7 @@ export function useContactsController() {
       sort_by: state.sortBy,
       sort_order: state.sortOrder,
     };
+
     if (state.q) raw.q = state.q;
     if (state.status) raw.status = state.status;
     if (state.market && state.market !== "all") raw.market = state.market;
@@ -87,12 +88,14 @@ export function useContactsController() {
       field === "total_order_amount"
         ? EContactSortBy.TotalOrderAmount
         : EContactSortBy.CreatedAt;
+
     const mapOrder =
       order === "ascend"
         ? EContactSortOrder.Asc
         : order === "descend"
         ? EContactSortOrder.Desc
-        : EContactSortOrder.Desc; // default fallback
+        : EContactSortOrder.Desc;
+
     dispatch({
       type: "SET_SORT",
       payload: { field: mapField, order: mapOrder },

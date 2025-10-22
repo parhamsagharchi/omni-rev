@@ -17,7 +17,6 @@ export function reducer(state: TState, action: TAction): TState {
         ...state,
         sortBy: action.payload.field,
         sortOrder: action.payload.order,
-        page: 1,
       };
     case "RESET_PAGE":
       return { ...state, page: 1 };

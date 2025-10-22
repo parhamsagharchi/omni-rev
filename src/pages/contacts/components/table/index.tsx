@@ -159,7 +159,10 @@ export default function ContactsTable({ ctrl }: TContactsTable) {
 
   return (
     <>
-      <div className="rounded-2xl bg-white p-0 shadow-sm">
+      <div
+        className="rounded-2xl bg-white p-0 shadow-sm"
+        key={JSON.stringify(page)}
+      >
         <Table<TRow>
           rowKey="id"
           columns={columns}
