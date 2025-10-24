@@ -27,7 +27,7 @@ cd omnirev-dashboard
 ### 2. Install dependencies
 ```bash
 nvm use v22.13.1
-pnpm install
+ppnpm install
 ```
 
 ---
@@ -35,7 +35,7 @@ pnpm install
 ## 🧩 Local Development
 
 ```bash
-pnpm run dev
+ppnpm run dev
 ```
 
 App runs at [http://localhost:3000](http://localhost:3000)
@@ -45,8 +45,8 @@ App runs at [http://localhost:3000](http://localhost:3000)
 ## 🧱 Build for Production
 
 ```bash
-pnpm run build
-pnpm run preview
+ppnpm run build
+ppnpm run preview
 ```
 
 ---
@@ -72,11 +72,11 @@ src/
 
 | Command | Description |
 |----------|--------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Lint code with ESLint |
-| `npm run format` | Format code with Prettier |
+| `pnpm run dev` | Start dev server |
+| `pnpm run build` | Build for production |
+| `pnpm run preview` | Preview production build |
+| `pnpm run lint` | Lint code with ESLint |
+| `pnpm run format` | Format code with Prettier |
 
 ---
 
