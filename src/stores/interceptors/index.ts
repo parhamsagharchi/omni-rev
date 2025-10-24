@@ -1,4 +1,3 @@
-// src/stores/interceptors/index.ts
 import {
   BaseQueryFn,
   FetchArgs,

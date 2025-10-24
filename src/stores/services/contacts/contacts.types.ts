@@ -20,7 +20,7 @@ export interface IContact {
   phone_number: string;
   market: string;
   status: TContactStatus;
-  created_at: string; // ISO 8601
+  created_at: string;
   source: TContactSource;
   order_count: number;
   category: TContactCategory;
@@ -44,10 +44,10 @@ export interface IPayloadRespContacts {
   category?: TContactCategory;
   status?: TContactStatus;
   market?: string;
-  created_at_before?: string; // ISO 8601
-  created_at_after?: string;  // ISO 8601
+  created_at_before?: string;
+  created_at_after?: string;
   sort_by?: TContactSortBy;
-  sort_order?: TContactSortOrder; // default: desc (server-side)
+  sort_order?: TContactSortOrder;
 }
 
 export interface IRespContacts {
@@ -69,7 +69,7 @@ export interface IRespContacts {
 * @secure
 =========================================================
 */
-export type IPayloadRespContact = string; // id
+export type IPayloadRespContact = string;
 export type IRespContact = IContact;
 
 /**

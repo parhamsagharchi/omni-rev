@@ -1,5 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { ConfigProvider, theme } from "antd";
+import { palette } from "./assets/theme";
 
 import App from "./App";
 
@@ -9,6 +11,8 @@ import "./app.scss";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <ConfigProvider theme={palette}>
+      <App />
+    </ConfigProvider>
   </StrictMode>
 );

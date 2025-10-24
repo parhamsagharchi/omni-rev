@@ -51,6 +51,14 @@ const GeneralEn = {
     other: "Other",
   },
   empty: "No data",
+  editContact: "Edit contact",
+  contactUpdated: "Contact updated successfully",
+  "buttons.cancel": "Cancel",
+  "cards.highValue": "High-Value Customers",
+  "categories.education": "Education",
+  firstName: "First Name",
+  lastName: "Last Name",
+  phoneNumber: "Phone Numbers",
 };
 
 export default GeneralEn;

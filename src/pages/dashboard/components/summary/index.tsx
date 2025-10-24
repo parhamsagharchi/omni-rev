@@ -19,7 +19,7 @@ export default function DashboardSummary({
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
       <Card
         title={t("cards.companies")}
-        className="rounded-2xl shadow-sm"
+        className="rounded-2xl shadow-sm border border-gray-200"
         bodyStyle={{ height: 400 }}
       >
         {loading && (
@@ -37,7 +37,10 @@ export default function DashboardSummary({
         )}
       </Card>
 
-      <Card title={t("cards.highValue")} className="rounded-2xl shadow-sm">
+      <Card
+        title={t("cards.highValue")}
+        className="rounded-2xl shadow-sm border border-gray-200"
+      >
         {loading && (
           <div className="space-y-3">
             {Array.from({ length: 6 }).map((_, i) => (

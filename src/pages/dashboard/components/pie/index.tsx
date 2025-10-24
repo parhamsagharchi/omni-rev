@@ -48,7 +48,7 @@ export default function DashboardPie({ data, height = 300 }: IDashboardPie) {
           <Tooltip
             contentStyle={{ fontSize: 13, borderRadius: 8 }}
             formatter={(v: any, _n: any, entry: any) => [
-              `${v} (${entry?.payload?.pctLabel})`, // <-- use pctLabel
+              `${v} (${entry?.payload?.pctLabel})`,
               t(`categories.${entry?.payload?.name}`, entry?.payload?.name),
             ]}
           />
