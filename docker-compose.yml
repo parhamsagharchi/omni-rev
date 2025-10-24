@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  omnirev-dashboard:
+    container_name: omnirev-dashboard
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "https://api.example.com"
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
